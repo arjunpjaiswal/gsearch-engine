@@ -8,7 +8,7 @@ Built as a deep-dive learning project to understand how search engines actually 
 
 ## Live Demo
 
-🔗 **[https://gsearch-19c9.onrender.com](https://gsearch-19c9.onrender.com)**
+🔗 **[https://gsearch-19c9.onrender.com](https://gsearch-engine.onrender.com/)**
 
 > First load may take 30-60 seconds if the server has been idle (free tier). Search for `java`, `algorithm`, `machine learning`, or `data structure`.
 
