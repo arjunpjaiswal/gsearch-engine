@@ -95,8 +95,8 @@ CrawlerService  (BFS, 6 threads via ExecutorService)
 ### 1. Clone and configure
 
 ```bash
-git clone https://github.com/arjunpjaiswal/GSearch.git
-cd GSearch
+git clone https://github.com/arjunpjaiswal/gsearch-engine.git
+cd gsearch-engine
 ```
 
 ### 2. Set environment variables
@@ -128,7 +128,24 @@ On first launch with an empty database the crawler indexes up to 500 Wikipedia p
 
 On startup a background job also fills `doc_length` for any document indexed before BM25 was introduced; search treats a missing length as the corpus average until it finishes.
 
-### 4. Search
+### 4. Run with Docker
+
+The included Dockerfile builds the application and runs it on port 8080.
+
+```bash
+docker build -t gsearch .
+docker run --rm -p 8080:8080 \
+  -e DB_URL="jdbc:mysql://host.docker.internal:3306/searchengine?createDatabaseIfNotExist=true" \
+  -e DB_USERNAME="root" \
+  -e DB_PASSWORD="your_mysql_password" \
+  -e GROQ_API_KEY="your_groq_api_key" \
+  -e CRAWLER_ADMIN_KEY="a_long_random_string" \
+  gsearch
+```
+
+On Windows PowerShell, use `--env DB_PASSWORD=your_mysql_password` for each environment variable, or pass them with `--env-file .env`.
+
+### 5. Search
 
 Open `http://localhost:8080` and type a query — `java`, `algorithm`, `machine learning`, etc.
 
